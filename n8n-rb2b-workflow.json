@@ -1,0 +1,186 @@
+{
+  "name": "RB2B Visitor Identification → Lead Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rb2b-visitor",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "webhook-rb2b",
+      "name": "RB2B Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300],
+      "webhookId": "rb2b-webhook-id"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({\n  \"email\": $json.body?.email || $json.email || '',\n  \"firstName\": $json.body?.firstName || $json.firstName || '',\n  \"lastName\": $json.body?.lastName || $json.lastName || '',\n  \"fullName\": ($json.body?.firstName || $json.firstName || '') + ' ' + ($json.body?.lastName || $json.lastName || ''),\n  \"title\": $json.body?.title || $json.title || '',\n  \"company\": $json.body?.company || $json.company || '',\n  \"linkedIn\": $json.body?.linkedIn || $json.linkedIn || '',\n  \"phone\": $json.body?.phone || $json.phone || '',\n  \"ip\": $json.body?.ipAddress || $json.ipAddress || '',\n  \"city\": $json.body?.location?.city || $json.location?.city || '',\n  \"state\": $json.body?.location?.state || $json.location?.state || '',\n  \"country\": $json.body?.location?.country || $json.location?.country || 'US',\n  \"pageViews\": $json.body?.pageViews || $json.pageViews || [],\n  \"source\": 'rb2b',\n  \"timestamp\": new Date().toISOString()\n}) }}"
+      },
+      "id": "normalize-data",
+      "name": "Normalize RB2B Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [470, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.email }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "has-email",
+      "name": "Has Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [690, 300]
+    },
+    {
+      "parameters": {
+        "channel": "#leads",
+        "text": "🎯 *New Website Visitor Identified!*\n\n*Person:* {{ $json.fullName }}\n*Title:* {{ $json.title }}\n*Company:* {{ $json.company }}\n*Email:* {{ $json.email }}\n*LinkedIn:* {{ $json.linkedIn }}\n*Location:* {{ $json.city }}, {{ $json.state }}\n\n*Pages Viewed:*\n{{ $json.pageViews.map(p => '• ' + p.url).join('\\n') }}\n\n_Identified via RB2B_",
+        "otherOptions": {}
+      },
+      "id": "slack-notification",
+      "name": "Slack: New Lead Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.1,
+      "position": [910, 200],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $json.timestamp }}",
+            "Full Name": "={{ $json.fullName }}",
+            "Email": "={{ $json.email }}",
+            "Title": "={{ $json.title }}",
+            "Company": "={{ $json.company }}",
+            "LinkedIn": "={{ $json.linkedIn }}",
+            "Phone": "={{ $json.phone }}",
+            "City": "={{ $json.city }}",
+            "State": "={{ $json.state }}",
+            "Pages Viewed": "={{ $json.pageViews.map(p => p.url).join(', ') }}",
+            "Source": "={{ $json.source }}"
+          }
+        }
+      },
+      "id": "google-sheets",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.1,
+      "position": [910, 400],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## RB2B Visitor Identification Workflow\n\n### How This Works:\n1. **RB2B** identifies US website visitors (name, email, company, etc.)\n2. **RB2B sends webhook** to this n8n workflow\n3. **Data is normalized** and processed\n4. **Slack notification** sent for new leads\n5. **Google Sheets** stores all visitor data\n\n### Setup Required:\n1. Get RB2B key from rb2b.com\n2. Add RB2B script to your website\n3. Configure RB2B webhook URL to point here\n4. Connect Slack & Google Sheets credentials\n\n### Webhook URL:\n`https://your-n8n-instance.com/webhook/rb2b-visitor`"
+      },
+      "id": "note",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [240, 80]
+    },
+    {
+      "parameters": {
+        "content": "## No Email Found\n\nRB2B couldn't identify the visitor's email.\nThis usually means:\n- Visitor is not in RB2B database\n- Visitor using VPN\n- Non-US visitor"
+      },
+      "id": "note-no-email",
+      "name": "No Email Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [910, 500]
+    },
+    {
+      "parameters": {},
+      "id": "no-op",
+      "name": "Log Only",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [910, 580]
+    }
+  ],
+  "connections": {
+    "RB2B Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize RB2B Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize RB2B Data": {
+      "main": [
+        [
+          {
+            "node": "Has Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Email?": {
+      "main": [
+        [
+          {
+            "node": "Slack: New Lead Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

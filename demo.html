@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Demo - DipenTech AI Solutions</title>
+    <!-- RB2B TRACKING - US VISITOR IDENTIFICATION -->
+    <script>
+    !function(key) {
+        if (window.reb2b) return;
+        window.reb2b = {loaded: true};
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";
+        document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);
+    }("Q6J2RH227Y6D");
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #6366f1; --primary-dark: #4f46e5; --secondary: #f43f5e; --dark: #0f172a; --gray: #64748b; --light: #f8fafc; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); }
+        
+        nav { background: var(--dark); padding: 1rem 2rem; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav .container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: #fff; font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+        .logo span { color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: #cbd5e1; text-decoration: none; font-weight: 500; }
+        .nav-cta { background: var(--primary); color: #fff !important; padding: 0.5rem 1.25rem; border-radius: 8px; }
+        
+        .demo-page { min-height: 100vh; background: linear-gradient(135deg, var(--dark), #1e293b); padding: 6rem 2rem 4rem; }
+        .demo-page .container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        
+        .demo-info { color: #fff; }
+        .demo-info h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 1.5rem; line-height: 1.2; }
+        .demo-info h1 span { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .demo-info p { font-size: 1.1rem; color: #94a3b8; margin-bottom: 2rem; }
+        
+        .benefits { list-style: none; }
+        .benefits li { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; color: #cbd5e1; }
+        .benefits li::before { content: '✓'; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; background: var(--primary); color: #fff; border-radius: 50%; font-size: 0.8rem; }
+        
+        .trust { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #334155; }
+        .trust p { font-size: 0.9rem; color: #64748b; margin-bottom: 1rem; }
+        .trust-logos { display: flex; gap: 2rem; opacity: 0.6; }
+        .trust-logos span { font-size: 1.25rem; font-weight: 700; color: #94a3b8; }
+        
+        .demo-form { background: #fff; padding: 2.5rem; border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        .demo-form h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; text-align: center; }
+        .demo-form .subtitle { text-align: center; color: var(--gray); margin-bottom: 2rem; font-size: 0.95rem; }
+        
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .form-group input, .form-group select { width: 100%; padding: 0.875rem 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); outline: none; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        
+        .btn { display: block; width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4); }
+        
+        .form-footer { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--gray); }
+        .form-footer a { color: var(--primary); }
+        
+        footer { background: var(--dark); color: #94a3b8; padding: 2rem; text-align: center; font-size: 0.9rem; }
+        
+        @media (max-width: 900px) { .demo-page .container { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } nav ul { display: none; } }
+    </style>
+    
+    <!-- TRACKING SCRIPT -->
+    <script>
+    (function() {
+        const TRACKING_API = 'YOUR_BACKEND_URL/webhook/visitor';
+        const PROJECT_ID = 'dipenswanaitest';
+        if (TRACKING_API.includes('YOUR_BACKEND_URL')) return;
+        
+        function getSessionId() { let id = sessionStorage.getItem('_swan_sid'); if (!id) { id = 'sess_' + Math.random().toString(36).substr(2, 12) + '_' + Date.now(); sessionStorage.setItem('_swan_sid', id); sessionStorage.setItem('_swan_start', Date.now().toString()); sessionStorage.setItem('_swan_pages', '[]'); } return id; }
+        function trackPage() { let pages = JSON.parse(sessionStorage.getItem('_swan_pages') || '[]'); const path = window.location.pathname; if (pages.length === 0 || pages[pages.length - 1].url !== path) { pages.push({ url: path || '/', title: document.title, time: new Date().toISOString() }); sessionStorage.setItem('_swan_pages', JSON.stringify(pages)); } return pages; }
+        function getDuration() { return Math.round((Date.now() - parseInt(sessionStorage.getItem('_swan_start') || Date.now())) / 1000); }
+        function send(event) { const data = { project_id: PROJECT_ID, session_id: getSessionId(), ip_address: '', current_url: window.location.href, referrer: document.referrer || '', pages_viewed: trackPage(), visit_duration: getDuration(), user_agent: navigator.userAgent, screen_size: screen.width + 'x' + screen.height, timestamp: new Date().toISOString(), event }; if (event === 'exit') navigator.sendBeacon(TRACKING_API, JSON.stringify(data)); else fetch(TRACKING_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(() => {}); }
+        window.addEventListener('load', () => send('pageview'));
+        window.addEventListener('beforeunload', () => send('exit'));
+    })();
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">🚀 Dipen<span>Tech</span></a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="demo.html" class="nav-cta">Book Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="demo-page">
+        <div class="container">
+            <div class="demo-info">
+                <h1>See <span>DipenTech</span> in Action</h1>
+                <p>Get a personalized demo of our AI platform and see how we can help automate your business processes, generate more leads, and accelerate growth.</p>
+                
+                <ul class="benefits">
+                    <li>30-minute personalized demo</li>
+                    <li>See features relevant to your use case</li>
+                    <li>Get pricing tailored to your needs</li>
+                    <li>Q&A with our product experts</li>
+                    <li>No commitment required</li>
+                </ul>
+                
+                <div class="trust">
+                    <p>Trusted by 500+ companies including:</p>
+                    <div class="trust-logos">
+                        <span>Shopify</span>
+                        <span>Stripe</span>
+                        <span>Notion</span>
+                        <span>Figma</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-form">
+                <h3>📅 Book Your Free Demo</h3>
+                <p class="subtitle">Fill out the form and we'll reach out within 24 hours</p>
+                
+                <form onsubmit="event.preventDefault(); alert('🎉 Demo request received! (This is a demo form)');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" placeholder="Smith" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Work Email *</label>
+                        <input type="email" placeholder="john@company.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" placeholder="Acme Inc." required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Company Size</label>
+                            <select>
+                                <option>1-10 employees</option>
+                                <option>11-50 employees</option>
+                                <option>51-200 employees</option>
+                                <option>201-500 employees</option>
+                                <option>500+ employees</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" placeholder="Marketing Manager">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What are you most interested in?</label>
+                        <select>
+                            <option>AI Workflow Automation</option>
+                            <option>Lead Generation</option>
+                            <option>AI Chatbots</option>
+                            <option>Data Analytics</option>
+                            <option>Email Automation</option>
+                            <option>All of the above</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">🚀 Request My Demo</button>
+                    
+                    <p class="form-footer">
+                        By submitting, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2024 DipenTech. All rights reserved.</p>
+    </footer>
+</body>
+</html>
